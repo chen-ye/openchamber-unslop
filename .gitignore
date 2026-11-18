@@ -1,0 +1,22 @@
+node_modules/
+dist/
+background/main.js
+.DS_Store
+
+# dotenv environment variable files, keys, and certificates
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# AI agent & editor directories
+.opencode/
+.omo/
+.claude/
+.cursor/

@@ -1,0 +1,70 @@
+{
+  "name": "unslop",
+  "version": "1.0.0",
+  "description": "One-click background Unslop action for OpenChamber: rewrites messages, selections, and prose files according to cye-unslop rules",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "bunx openchamber-guest-bundle background/main.ts background/main.js",
+    "check": "bunx openchamber-guest-check",
+    "test": "bun test"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.7.0"
+    },
+    "id": "unslop",
+    "name": "Unslop",
+    "icon": "quill-pen",
+    "contributes": {
+      "background": {
+        "entry": "background/index.html"
+      },
+      "capabilities": [
+        "files",
+        "model"
+      ],
+      "actions": [
+        {
+          "id": "unslop-message",
+          "label": "Unslop message",
+          "icon": "quill-pen",
+          "where": "message",
+          "roles": [
+            "assistant",
+            "user"
+          ],
+          "mode": "background"
+        },
+        {
+          "id": "unslop-selection",
+          "label": "Unslop",
+          "icon": "quill-pen",
+          "where": "selection",
+          "display": "both",
+          "mode": "background"
+        },
+        {
+          "id": "unslop-file",
+          "label": "Unslop file",
+          "icon": "quill-pen",
+          "where": "file",
+          "mode": "background"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.7.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "oxlint": "latest",
+    "oxlint-tsgolint": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
